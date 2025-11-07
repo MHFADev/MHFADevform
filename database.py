@@ -85,7 +85,8 @@ def get_all_orders():
                layout_preference, referensi_website, animasi, kecepatan_animasi,
                responsiveness, fitur_tambahan, deadline, budget_range,
                catatan_tambahan, payment_method, sistem_pembayaran, status,
-               uploaded_files, created_at, updated_at
+               uploaded_files, payment_proof, payment_phone, payment_amount,
+               discord_notified, created_at, updated_at
         FROM orders
         ORDER BY created_at DESC
     """
@@ -121,8 +122,12 @@ def get_all_orders():
             'sistem_pembayaran': row[20],
             'status': row[21],
             'uploaded_files': row[22],
-            'created_at': row[23],
-            'updated_at': row[24]
+            'payment_proof': row[23],
+            'payment_phone': row[24],
+            'payment_amount': row[25],
+            'discord_notified': row[26],
+            'created_at': row[27],
+            'updated_at': row[28]
         })
     
     return orders
@@ -154,7 +159,8 @@ def get_order_by_id(order_id):
                layout_preference, referensi_website, animasi, kecepatan_animasi,
                responsiveness, fitur_tambahan, deadline, budget_range,
                catatan_tambahan, payment_method, sistem_pembayaran, status,
-               uploaded_files, created_at, updated_at
+               uploaded_files, payment_proof, payment_phone, payment_amount,
+               discord_notified, created_at, updated_at
         FROM orders
         WHERE id = %s
     """
@@ -189,8 +195,68 @@ def get_order_by_id(order_id):
             'sistem_pembayaran': row[20],
             'status': row[21],
             'uploaded_files': row[22],
-            'created_at': row[23],
-            'updated_at': row[24]
+            'payment_proof': row[23],
+            'payment_phone': row[24],
+            'payment_amount': row[25],
+            'discord_notified': row[26],
+            'created_at': row[27],
+            'updated_at': row[28]
+        }
+    return None
+
+def get_order_by_number(order_number):
+    """Retrieve single order by order number"""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    
+    query = """
+        SELECT id, order_number, nama, email, no_hp, perusahaan,
+               tujuan_website, deskripsi_proyek, tema_warna, gaya_desain,
+               layout_preference, referensi_website, animasi, kecepatan_animasi,
+               responsiveness, fitur_tambahan, deadline, budget_range,
+               catatan_tambahan, payment_method, sistem_pembayaran, status,
+               uploaded_files, payment_proof, payment_phone, payment_amount,
+               discord_notified, created_at, updated_at
+        FROM orders
+        WHERE order_number = %s
+    """
+    
+    cursor.execute(query, (order_number,))
+    row = cursor.fetchone()
+    cursor.close()
+    conn.close()
+    
+    if row:
+        return {
+            'id': row[0],
+            'order_number': row[1],
+            'nama': row[2],
+            'email': row[3],
+            'no_hp': row[4],
+            'perusahaan': row[5],
+            'tujuan_website': row[6],
+            'deskripsi_proyek': row[7],
+            'tema_warna': row[8],
+            'gaya_desain': row[9],
+            'layout_preference': row[10],
+            'referensi_website': row[11],
+            'animasi': row[12],
+            'kecepatan_animasi': row[13],
+            'responsiveness': row[14],
+            'fitur_tambahan': row[15],
+            'deadline': row[16],
+            'budget_range': row[17],
+            'catatan_tambahan': row[18],
+            'payment_method': row[19],
+            'sistem_pembayaran': row[20],
+            'status': row[21],
+            'uploaded_files': row[22],
+            'payment_proof': row[23],
+            'payment_phone': row[24],
+            'payment_amount': row[25],
+            'discord_notified': row[26],
+            'created_at': row[27],
+            'updated_at': row[28]
         }
     return None
 
@@ -206,6 +272,42 @@ def update_uploaded_files(order_id, file_paths):
     """
     
     cursor.execute(query, (file_paths, order_id))
+    conn.commit()
+    cursor.close()
+    conn.close()
+
+def update_payment_info(order_id, payment_proof_path, payment_phone, payment_amount):
+    """Update payment information for an order"""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    
+    query = """
+        UPDATE orders 
+        SET payment_proof = %s, 
+            payment_phone = %s,
+            payment_amount = %s,
+            status = 'Payment Submitted',
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = %s
+    """
+    
+    cursor.execute(query, (payment_proof_path, payment_phone, payment_amount, order_id))
+    conn.commit()
+    cursor.close()
+    conn.close()
+
+def mark_discord_notified(order_id):
+    """Mark order as notified to Discord"""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    
+    query = """
+        UPDATE orders 
+        SET discord_notified = TRUE, updated_at = CURRENT_TIMESTAMP
+        WHERE id = %s
+    """
+    
+    cursor.execute(query, (order_id,))
     conn.commit()
     cursor.close()
     conn.close()

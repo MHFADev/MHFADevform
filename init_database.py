@@ -40,6 +40,10 @@ def init_database():
             sistem_pembayaran VARCHAR(255) NOT NULL,
             status VARCHAR(50) DEFAULT 'Pending',
             uploaded_files TEXT,
+            payment_proof TEXT,
+            payment_phone VARCHAR(50),
+            payment_amount DECIMAL(15,2),
+            discord_notified BOOLEAN DEFAULT FALSE,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         );
