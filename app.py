@@ -7,6 +7,13 @@ from email_service import send_order_confirmation_email, send_admin_notification
 from discord_service import send_discord_order_notification
 from init_database import init_database
 from svg_icons import get_icon
+from form_options import (
+    get_design_options,
+    get_feature_options,
+    get_animation_options,
+    get_layout_options,
+    get_color_theme_options
+)
 
 st.set_page_config(
     page_title="MHFADev - Jasa Pembuatan Website",
@@ -360,12 +367,16 @@ if st.session_state.step == 1:
          "Website Pribadi",
          "Edukatif / E-Learning",
          "Komunitas / Forum",
-         "Lainnya"]
+         "Lainnya"],
+        key="tujuan_website_select"
     )
     
     tujuan_custom = ""
     if tujuan_website == "Lainnya":
         tujuan_custom = st.text_input("Sebutkan tujuan website Anda", placeholder="Deskripsikan tujuan website...")
+    
+    if tujuan_website != "Pilih tujuan website..." and tujuan_website != "Lainnya":
+        st.info(f"💡 Pilihan form di bawah telah disesuaikan untuk {tujuan_website}")
     
     deskripsi_proyek = st.text_area(
         "Deskripsi Proyek *",
@@ -380,41 +391,53 @@ if st.session_state.step == 1:
     
     col1, col2 = st.columns(2)
     
+    color_options = get_color_theme_options(tujuan_website) if tujuan_website != "Pilih tujuan website..." and tujuan_website != "Lainnya" else [
+        "Pilih tema warna...",
+        "Dark Theme (Gelap & Modern)",
+        "Light Theme (Terang & Minimalis)",
+        "Colorful (Penuh Warna & Energik)",
+        "Gradient (Gradasi Warna)",
+        "Monochrome (Hitam Putih)",
+        "Custom (Sesuai Brand Colors)"
+    ]
+    
+    design_options = get_design_options(tujuan_website) if tujuan_website != "Pilih tujuan website..." and tujuan_website != "Lainnya" else [
+        "Pilih gaya desain...",
+        "Modern & Minimalis",
+        "Professional & Corporate",
+        "Creative & Artistic",
+        "Futuristic & Tech",
+        "Elegant & Luxury",
+        "Playful & Fun",
+        "Classic & Vintage"
+    ]
+    
+    layout_options = get_layout_options(tujuan_website) if tujuan_website != "Pilih tujuan website..." and tujuan_website != "Lainnya" else [
+        "Pilih layout...",
+        "Single Page (One Page)",
+        "Multi Page (Beberapa Halaman)",
+        "Parallax Scrolling",
+        "Grid Layout",
+        "Card Based",
+        "Full Screen Sections",
+        "Custom Layout"
+    ]
+    
     with col1:
         tema_warna = st.selectbox(
             "Tema Warna Utama *",
-            ["Pilih tema warna...",
-             "Dark Theme (Gelap & Modern)",
-             "Light Theme (Terang & Minimalis)",
-             "Colorful (Penuh Warna & Energik)",
-             "Gradient (Gradasi Warna)",
-             "Monochrome (Hitam Putih)",
-             "Custom (Sesuai Brand Colors)"]
+            color_options
         )
         
         gaya_desain = st.selectbox(
             "Gaya Desain *",
-            ["Pilih gaya desain...",
-             "Modern & Minimalis",
-             "Professional & Corporate",
-             "Creative & Artistic",
-             "Futuristic & Tech",
-             "Elegant & Luxury",
-             "Playful & Fun",
-             "Classic & Vintage"]
+            design_options
         )
     
     with col2:
         layout_preference = st.selectbox(
             "Layout Preference *",
-            ["Pilih layout...",
-             "Single Page (One Page)",
-             "Multi Page (Beberapa Halaman)",
-             "Parallax Scrolling",
-             "Grid Layout",
-             "Card Based",
-             "Full Screen Sections",
-             "Custom Layout"]
+            layout_options
         )
         
         referensi_website = st.text_input(
@@ -427,18 +450,22 @@ if st.session_state.step == 1:
     st.markdown('<div class="form-container">', unsafe_allow_html=True)
     st.markdown(f'<h2 class="section-title">{get_icon("sparkles")} Animasi & Interaksi</h2>', unsafe_allow_html=True)
     
+    animation_options = get_animation_options(tujuan_website) if tujuan_website != "Pilih tujuan website..." and tujuan_website != "Lainnya" else [
+        "Smooth Scrolling",
+        "Fade In/Out Effects",
+        "Slide Animations",
+        "Parallax Effects",
+        "Hover Effects",
+        "Loading Animations",
+        "Transition Effects",
+        "3D Animations",
+        "Micro Interactions",
+        "Tidak Perlu Animasi"
+    ]
+    
     animasi = st.multiselect(
         "Jenis Animasi yang Diinginkan *",
-        ["Smooth Scrolling",
-         "Fade In/Out Effects",
-         "Slide Animations",
-         "Parallax Effects",
-         "Hover Effects",
-         "Loading Animations",
-         "Transition Effects",
-         "3D Animations",
-         "Micro Interactions",
-         "Tidak Perlu Animasi"]
+        animation_options
     )
     
     col1, col2 = st.columns(2)
@@ -463,23 +490,27 @@ if st.session_state.step == 1:
     st.markdown('<div class="form-container">', unsafe_allow_html=True)
     st.markdown(f'<h2 class="section-title">{get_icon("zap")} Fitur & Fungsionalitas</h2>', unsafe_allow_html=True)
     
+    feature_options = get_feature_options(tujuan_website) if tujuan_website != "Pilih tujuan website..." and tujuan_website != "Lainnya" else [
+        "Contact Form",
+        "Live Chat",
+        "Google Maps Integration",
+        "Social Media Integration",
+        "Newsletter/Email Subscription",
+        "Search Functionality",
+        "User Login/Register",
+        "Admin Dashboard",
+        "Payment Gateway",
+        "Multi Language",
+        "SEO Optimization",
+        "Analytics Integration",
+        "Blog/CMS System",
+        "Booking System",
+        "Gallery/Portfolio Section"
+    ]
+    
     fitur_tambahan = st.multiselect(
         "Fitur yang Dibutuhkan",
-        ["Contact Form",
-         "Live Chat",
-         "Google Maps Integration",
-         "Social Media Integration",
-         "Newsletter/Email Subscription",
-         "Search Functionality",
-         "User Login/Register",
-         "Admin Dashboard",
-         "Payment Gateway",
-         "Multi Language",
-         "SEO Optimization",
-         "Analytics Integration",
-         "Blog/CMS System",
-         "Booking System",
-         "Gallery/Portfolio Section"]
+        feature_options
     )
     
     col1, col2 = st.columns(2)

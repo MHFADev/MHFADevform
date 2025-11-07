@@ -27,16 +27,18 @@ def generate_qr_code_base64(data_string):
 
 def generate_gopay_qr(phone_number, amount, order_number):
     """
-    Generate GoPay QR code
+    Generate GoPay QR code and deep link
     Format: gopay://pay?phone={phone}&amount={amount}&note={order_number}
     Note: This is a simplified format for demo. Real GoPay uses QRIS or their API.
     """
-    # Format data untuk QR code
     qr_data = f"gopay://pay?phone={phone_number}&amount={amount}&note=Order-{order_number}"
+    
+    deeplink_url = f"gojek://gopay/merchanttransfer?tref={order_number}&amount={amount}&notes=Pembayaran-Order-{order_number}"
     
     return {
         'qr_base64': generate_qr_code_base64(qr_data),
         'qr_data': qr_data,
+        'deeplink_url': deeplink_url,
         'display_text': f"Scan QR ini dengan GoPay untuk membayar Rp {amount:,}",
         'phone_number': phone_number,
         'amount': amount,
@@ -46,16 +48,18 @@ def generate_gopay_qr(phone_number, amount, order_number):
 
 def generate_dana_qr(phone_number, amount, order_number):
     """
-    Generate DANA QR code
+    Generate DANA QR code and deep link
     Format: dana://pay?phone={phone}&amount={amount}&note={order_number}
     Note: This is a simplified format for demo. Real DANA uses QRIS or their API.
     """
-    # Format data untuk QR code
     qr_data = f"dana://pay?phone={phone_number}&amount={amount}&note=Order-{order_number}"
+    
+    deeplink_url = f"dana://qr?amount={amount}&merchantId={phone_number}&terminalId={order_number}"
     
     return {
         'qr_base64': generate_qr_code_base64(qr_data),
         'qr_data': qr_data,
+        'deeplink_url': deeplink_url,
         'display_text': f"Scan QR ini dengan DANA untuk membayar Rp {amount:,}",
         'phone_number': phone_number,
         'amount': amount,
@@ -107,24 +111,25 @@ def save_payment_proof(uploaded_file, order_number):
 def get_payment_info(payment_method):
     """
     Get payment information based on method
-    Returns dict with account details
+    Returns dict with account details from environment variables (Vercel-compatible)
     """
-    # This will be replaced with actual data from environment variables
+    import os
+    
     payment_info = {
         'GoPay': {
-            'phone': '081574647741',  # Will be replaced with actual phone
-            'name': 'MHFADev',
-            'instructions': 'Scan QR code dengan aplikasi GoPay Anda atau kirim ke nomor di atas'
+            'phone': os.getenv('GOPAY_PHONE', '081574647741'),
+            'name': os.getenv('GOPAY_NAME', 'MHFADev'),
+            'instructions': 'Klik tombol Bayar untuk membuka aplikasi GoPay atau scan QR code'
         },
         'DANA': {
-            'phone': '081574647741',  # Will be replaced with actual phone
-            'name': 'MHFADev',
-            'instructions': 'Scan QR code dengan aplikasi DANA Anda atau kirim ke nomor di atas'
+            'phone': os.getenv('DANA_PHONE', '081574647741'),
+            'name': os.getenv('DANA_NAME', 'MHFADev'),
+            'instructions': 'Klik tombol Bayar untuk membuka aplikasi DANA atau scan QR code'
         },
         'Cash/Transfer Bank': {
-            'bank': 'BCA',
-            'account_number': '1234567890',  # Will be replaced with actual account
-            'account_name': 'PT. MHFADev Solutions',
+            'bank': os.getenv('BANK_NAME', 'BCA'),
+            'account_number': os.getenv('BANK_ACCOUNT', '1234567890'),
+            'account_name': os.getenv('BANK_ACCOUNT_NAME', 'PT. MHFADev Solutions'),
             'instructions': 'Transfer ke rekening di atas sesuai nominal yang tertera'
         }
     }

@@ -3,8 +3,22 @@ import requests
 from datetime import datetime
 
 def get_discord_webhook_url():
-    """Get Discord webhook URL from environment or use default"""
-    return os.getenv('DISCORD_WEBHOOK_URL', '')
+    """
+    Get Discord webhook URL from environment variables
+    Compatible with Vercel deployment - checks multiple possible env var names
+    """
+    webhook_url = (
+        os.getenv('DISCORD_WEBHOOK_URL') or 
+        os.getenv('DISCORD_WEBHOOK') or 
+        os.getenv('WEBHOOK_URL') or
+        ''
+    )
+    
+    if not webhook_url:
+        print("Warning: No Discord webhook URL found in environment variables.")
+        print("Please set DISCORD_WEBHOOK_URL in your Vercel environment settings.")
+    
+    return webhook_url
 
 def send_discord_order_notification(order_data, order_number, payment_proof_url=None):
     """

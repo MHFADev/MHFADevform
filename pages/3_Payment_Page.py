@@ -62,6 +62,60 @@ custom_css = """
         margin-bottom: 2rem;
     }
     
+    .pay-button-container {
+        text-align: center;
+        margin: 2rem 0;
+    }
+    
+    .pay-button {
+        display: inline-block;
+        background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+        color: white;
+        padding: 1.2rem 3rem;
+        border-radius: 50px;
+        font-size: 1.3rem;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 10px 30px rgba(79, 172, 254, 0.4);
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        text-align: center;
+        min-width: 250px;
+    }
+    
+    .pay-button:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(79, 172, 254, 0.6);
+    }
+    
+    .pay-button-gopay {
+        background: linear-gradient(135deg, #00AA13 0%, #00D41F 100%);
+    }
+    
+    .pay-button-dana {
+        background: linear-gradient(135deg, #118EEA 0%, #2BA4F5 100%);
+    }
+    
+    .qr-divider {
+        display: flex;
+        align-items: center;
+        margin: 2rem 0;
+        color: #b8b8d1;
+    }
+    
+    .qr-divider::before,
+    .qr-divider::after {
+        content: '';
+        flex: 1;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .qr-divider span {
+        padding: 0 1rem;
+        font-size: 0.9rem;
+    }
+    
     .qr-container {
         background: white;
         padding: 2rem;
@@ -237,6 +291,26 @@ custom_css = """
         vertical-align: middle;
         margin-right: 8px;
     }
+    
+    @media (max-width: 768px) {
+        .payment-header h1 {
+            font-size: 2rem;
+        }
+        
+        .payment-container {
+            padding: 1.5rem;
+        }
+        
+        .pay-button {
+            width: 100%;
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+        }
+        
+        .qr-container img {
+            max-width: 250px;
+        }
+    }
 </style>
 """
 
@@ -316,7 +390,7 @@ elif st.session_state.payment_step == 'payment_detail':
     
     if order['payment_method'] in ['GoPay', 'DANA']:
         st.markdown('<div class="payment-container">', unsafe_allow_html=True)
-        st.markdown(f'<h2 style="color: #00f2fe; margin-bottom: 1rem;">{svg_icons["qr_code"]} QR Code Pembayaran</h2>', unsafe_allow_html=True)
+        st.markdown(f'<h2 style="color: #00f2fe; margin-bottom: 1rem;">{svg_icons["credit_card"]} Pembayaran {order["payment_method"]}</h2>', unsafe_allow_html=True)
         
         payment_info = get_payment_info(order['payment_method'])
         phone_number = payment_info.get('phone', '081234567890')
@@ -330,24 +404,73 @@ elif st.session_state.payment_step == 'payment_detail':
             help="Masukkan jumlah sesuai kesepakatan dengan admin"
         )
         
-        if st.button("Generate QR Code"):
-            if order['payment_method'] == 'GoPay':
-                qr_data = generate_gopay_qr(phone_number, amount_input, order['order_number'])
-            else:
-                qr_data = generate_dana_qr(phone_number, amount_input, order['order_number'])
-            
-            st.session_state.qr_data = qr_data
-            st.rerun()
+        col_gen1, col_gen2 = st.columns([1, 1])
+        with col_gen1:
+            if st.button("🎯 Siapkan Pembayaran", type="primary", use_container_width=True):
+                if order['payment_method'] == 'GoPay':
+                    qr_data = generate_gopay_qr(phone_number, amount_input, order['order_number'])
+                else:
+                    qr_data = generate_dana_qr(phone_number, amount_input, order['order_number'])
+                
+                st.session_state.qr_data = qr_data
+                st.session_state.payment_amount = amount_input
+                st.rerun()
         
         if 'qr_data' in st.session_state:
             qr_data = st.session_state.qr_data
+            deeplink_url = qr_data.get('deeplink_url', '')
+            
+            button_class = "pay-button-gopay" if order['payment_method'] == 'GoPay' else "pay-button-dana"
+            button_text = f"💳 Bayar dengan {order['payment_method']}"
+            
             st.markdown(f'''
+            <div class="pay-button-container">
+                <a href="{deeplink_url}" class="pay-button {button_class}" id="payButton" target="_blank">
+                    {button_text}
+                </a>
+                <p style="color: #b8b8d1; margin-top: 1rem; font-size: 0.9rem;">
+                    Klik tombol di atas untuk membuka aplikasi {order['payment_method']}
+                </p>
+            </div>
+            
+            <div class="qr-divider">
+                <span>Atau scan QR Code</span>
+            </div>
+            
             <div class="qr-container">
                 <h3>{svg_icons["qr_code"]} Scan QR Code</h3>
-                <img src="data:image/png;base64,{qr_data['qr_base64']}" alt="QR Code">
+                <img src="data:image/png;base64,{qr_data['qr_base64']}" alt="QR Code" style="max-width: 300px;">
                 <p>{qr_data['display_text']}</p>
-                <p style="margin-top: 1rem; font-weight: 600;">Atau kirim ke nomor: {qr_data['phone_number']}</p>
+                <p style="margin-top: 1rem; font-weight: 600; color: #333;">Atau kirim ke nomor: {qr_data['phone_number']}</p>
             </div>
+            
+            <script>
+                // Device detection and deep linking
+                const payButton = document.getElementById('payButton');
+                const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+                
+                if (payButton && isMobile) {{
+                    payButton.addEventListener('click', function(e) {{
+                        e.preventDefault();
+                        const deeplink = this.getAttribute('href');
+                        
+                        // Try to open the deep link
+                        window.location.href = deeplink;
+                        
+                        // Fallback to app store if app is not installed (after 2 seconds)
+                        setTimeout(function() {{
+                            const appStoreUrl = '{order["payment_method"]}' === 'GoPay' 
+                                ? 'https://play.google.com/store/apps/details?id=com.gojek.app'
+                                : 'https://play.google.com/store/apps/details?id=id.dana';
+                            
+                            if (!document.hidden) {{
+                                // App not installed, redirect to store
+                                // This is optional behavior
+                            }}
+                        }}, 2000);
+                    }});
+                }}
+            </script>
             ''', unsafe_allow_html=True)
         
         st.markdown('</div>', unsafe_allow_html=True)
