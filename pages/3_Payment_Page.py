@@ -441,7 +441,7 @@ elif st.session_state.payment_step == 'payment_detail':
                 <h3>{svg_icons["qr_code"]} Scan QR Code</h3>
                 <img src="data:image/png;base64,{qr_data['qr_base64']}" alt="QR Code" style="max-width: 300px;">
                 <p>{qr_data['display_text']}</p>
-                <p style="margin-top: 1rem; font-weight: 600; color: #333;">Atau kirim ke nomor: {qr_data['phone_number']}</p>
+                <p style="margin-top: 1.5rem; font-weight: 700; font-size: 1.1rem; color: #00f2fe;">Silahkan Transfer Kesini : {qr_data['phone_number']}</p>
             </div>
             
             <script>
@@ -481,6 +481,7 @@ elif st.session_state.payment_step == 'payment_detail':
         
         payment_info = get_payment_info(order['payment_method'])
         
+        bank_account = payment_info.get('account_number', '1234567890')
         st.markdown(f'''
         <div class="payment-info">
             <div class="payment-info-item">
@@ -488,12 +489,11 @@ elif st.session_state.payment_step == 'payment_detail':
                 <span class="payment-info-value">{payment_info.get('bank', 'BCA')}</span>
             </div>
             <div class="payment-info-item">
-                <span class="payment-info-label">Nomor Rekening</span>
-                <span class="payment-info-value">{payment_info.get('account_number', '1234567890')}</span>
-            </div>
-            <div class="payment-info-item">
                 <span class="payment-info-label">Atas Nama</span>
                 <span class="payment-info-value">{payment_info.get('account_name', 'PT. MHFADev Solutions')}</span>
+            </div>
+            <div class="payment-info-item" style="margin-top: 1.5rem;">
+                <span class="payment-info-label" style="font-size: 1.1rem; font-weight: 700; color: #00f2fe;">Silahkan Transfer Kesini : {bank_account}</span>
             </div>
         </div>
         <div class="payment-info" style="margin-top: 1rem; background: rgba(255, 193, 7, 0.1); border-color: rgba(255, 193, 7, 0.3);">
