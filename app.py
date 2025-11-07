@@ -1,6 +1,10 @@
 import streamlit as st
 from datetime import datetime
 import base64
+import os
+from database import insert_order, update_uploaded_files
+from email_service import send_order_confirmation_email, send_admin_notification
+from init_database import init_database
 
 st.set_page_config(
     page_title="MHFADev - Jasa Pembuatan Website",
@@ -8,6 +12,14 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed"
 )
+
+if 'db_initialized' not in st.session_state:
+    try:
+        init_database()
+        st.session_state.db_initialized = True
+    except Exception as e:
+        st.error(f"⚠️ Database initialization warning: {str(e)}")
+        st.session_state.db_initialized = False
 
 custom_css = """
 <style>
@@ -500,6 +512,33 @@ if st.session_state.step == 1:
     st.markdown('</div>', unsafe_allow_html=True)
     
     st.markdown('<div class="form-container">', unsafe_allow_html=True)
+    st.markdown('<h2 class="section-title">📎 Upload File Pendukung (Opsional)</h2>', unsafe_allow_html=True)
+    st.markdown('<p style="color: #b8b8d1; margin-bottom: 1rem;">Upload referensi desain, logo, atau assets lainnya (Max 5 file, masing-masing max 10MB)</p>', unsafe_allow_html=True)
+    
+    uploaded_files = st.file_uploader(
+        "Pilih file",
+        type=['png', 'jpg', 'jpeg', 'pdf', 'doc', 'docx', 'zip'],
+        accept_multiple_files=True,
+        help="Format: PNG, JPG, PDF, DOC, DOCX, ZIP"
+    )
+    
+    if uploaded_files:
+        if len(uploaded_files) > 5:
+            st.warning("⚠️ Maksimal 5 file. Hanya 5 file pertama yang akan diproses.")
+            uploaded_files = uploaded_files[:5]
+        
+        st.markdown('<div style="margin-top: 1rem;">', unsafe_allow_html=True)
+        for idx, file in enumerate(uploaded_files, 1):
+            file_size = file.size / (1024 * 1024)
+            if file_size > 10:
+                st.error(f"❌ {file.name} terlalu besar ({file_size:.2f} MB). Maksimal 10MB per file.")
+            else:
+                st.success(f"✓ {idx}. {file.name} ({file_size:.2f} MB)")
+        st.markdown('</div>', unsafe_allow_html=True)
+    
+    st.markdown('</div>', unsafe_allow_html=True)
+    
+    st.markdown('<div class="form-container">', unsafe_allow_html=True)
     st.markdown('<h2 class="section-title">💳 Metode Pembayaran</h2>', unsafe_allow_html=True)
     
     col1, col2, col3 = st.columns(3)
@@ -549,30 +588,41 @@ if st.session_state.step == 1:
         elif budget_range == "Pilih budget range...":
             st.error("❌ Mohon pilih budget range")
         else:
-            st.session_state.form_data = {
-                "nama": nama,
-                "email": email,
-                "no_hp": no_hp,
-                "perusahaan": perusahaan,
-                "tujuan_website": tujuan_website if tujuan_website != "Lainnya" else tujuan_custom,
-                "deskripsi_proyek": deskripsi_proyek,
-                "tema_warna": tema_warna,
-                "gaya_desain": gaya_desain,
-                "layout_preference": layout_preference,
-                "referensi_website": referensi_website,
-                "animasi": ", ".join(animasi),
-                "kecepatan_animasi": kecepatan_animasi,
-                "responsiveness": responsiveness,
-                "fitur_tambahan": ", ".join(fitur_tambahan) if fitur_tambahan else "Tidak ada",
-                "deadline": deadline,
-                "budget_range": budget_range,
-                "catatan_tambahan": catatan_tambahan,
-                "payment_method": payment_method,
-                "sistem_pembayaran": sistem_pembayaran,
-                "tanggal_order": datetime.now().strftime("%d %B %Y, %H:%M WIB")
-            }
-            st.session_state.step = 2
-            st.rerun()
+            file_size_error = False
+            if uploaded_files:
+                for file in uploaded_files[:5]:
+                    if file.size / (1024 * 1024) > 10:
+                        file_size_error = True
+                        break
+            
+            if file_size_error:
+                st.error("❌ Ada file yang melebihi batas 10MB. Mohon hapus atau ganti file tersebut.")
+            else:
+                st.session_state.form_data = {
+                    "nama": nama,
+                    "email": email,
+                    "no_hp": no_hp,
+                    "perusahaan": perusahaan,
+                    "tujuan_website": tujuan_website if tujuan_website != "Lainnya" else tujuan_custom,
+                    "deskripsi_proyek": deskripsi_proyek,
+                    "tema_warna": tema_warna,
+                    "gaya_desain": gaya_desain,
+                    "layout_preference": layout_preference,
+                    "referensi_website": referensi_website,
+                    "animasi": ", ".join(animasi),
+                    "kecepatan_animasi": kecepatan_animasi,
+                    "responsiveness": responsiveness,
+                    "fitur_tambahan": ", ".join(fitur_tambahan) if fitur_tambahan else "Tidak ada",
+                    "deadline": deadline,
+                    "budget_range": budget_range,
+                    "catatan_tambahan": catatan_tambahan,
+                    "payment_method": payment_method,
+                    "sistem_pembayaran": sistem_pembayaran,
+                    "tanggal_order": datetime.now().strftime("%d %B %Y, %H:%M WIB")
+                }
+                st.session_state.uploaded_files = uploaded_files[:5] if uploaded_files else []
+                st.session_state.step = 2
+                st.rerun()
 
 elif st.session_state.step == 2:
     data = st.session_state.form_data
@@ -638,6 +688,14 @@ elif st.session_state.step == 2:
     
     st.markdown(f'<div class="summary-item"><span class="summary-label">Tanggal Order:</span><span class="summary-value">{data["tanggal_order"]}</span></div>', unsafe_allow_html=True)
     
+    uploaded_files_session = st.session_state.get('uploaded_files', [])
+    if uploaded_files_session:
+        st.markdown("---")
+        st.markdown("### 📎 File Pendukung")
+        for idx, file in enumerate(uploaded_files_session, 1):
+            file_size = file.size / (1024 * 1024)
+            st.markdown(f'<div class="summary-item"><span class="summary-label">{idx}. {file.name}</span><span class="summary-value">{file_size:.2f} MB</span></div>', unsafe_allow_html=True)
+    
     st.markdown('</div>', unsafe_allow_html=True)
     
     st.markdown("<br>", unsafe_allow_html=True)
@@ -650,15 +708,43 @@ elif st.session_state.step == 2:
     
     with col2:
         if st.button("✅ Konfirmasi & Kirim Pesanan", type="primary", use_container_width=True):
-            st.session_state.step = 3
-            st.rerun()
+            try:
+                result = insert_order(data)
+                order_id = result['id']
+                order_number = result['order_number']
+                
+                uploaded_files_session = st.session_state.get('uploaded_files', [])
+                if uploaded_files_session:
+                    os.makedirs('uploads', exist_ok=True)
+                    saved_files = []
+                    for file in uploaded_files_session:
+                        safe_filename = f"{order_number}_{file.name}"
+                        file_path = os.path.join('uploads', safe_filename)
+                        with open(file_path, 'wb') as f:
+                            f.write(file.getbuffer())
+                        saved_files.append(safe_filename)
+                    
+                    update_uploaded_files(order_id, ', '.join(saved_files))
+                
+                send_order_confirmation_email(data, order_number)
+                send_admin_notification(data, order_number)
+                
+                st.session_state.order_result = result
+                st.session_state.step = 3
+                st.rerun()
+            except Exception as e:
+                st.error(f"❌ Terjadi kesalahan saat menyimpan pesanan: {str(e)}")
+                st.error("Silakan coba lagi atau hubungi admin jika masalah berlanjut.")
 
 elif st.session_state.step == 3:
     data = st.session_state.form_data
+    order_info = st.session_state.get('order_result', {})
     
     st.markdown('<div class="success-message">', unsafe_allow_html=True)
     st.markdown('<div class="success-icon">✅</div>', unsafe_allow_html=True)
     st.markdown('<h1 class="success-title">Pesanan Berhasil Dikirim!</h1>', unsafe_allow_html=True)
+    if order_info.get('order_number'):
+        st.markdown(f'<p class="success-text" style="font-size: 1.3rem; margin: 1rem 0;">Nomor Pesanan: <strong style="color: #00f2fe;">{order_info["order_number"]}</strong></p>', unsafe_allow_html=True)
     st.markdown(f'<p class="success-text">Terima kasih <strong>{data["nama"]}</strong> telah mempercayai MHFADev untuk membuat website Anda!</p>', unsafe_allow_html=True)
     st.markdown('<p class="success-text">Tim kami akan segera menghubungi Anda melalui WhatsApp dalam 1x24 jam untuk diskusi lebih lanjut.</p>', unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
