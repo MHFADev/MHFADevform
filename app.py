@@ -349,6 +349,7 @@ if st.session_state.step == 1:
          "Lainnya"]
     )
     
+    tujuan_custom = ""
     if tujuan_website == "Lainnya":
         tujuan_custom = st.text_input("Sebutkan tujuan website Anda", placeholder="Deskripsikan tujuan website...")
     
