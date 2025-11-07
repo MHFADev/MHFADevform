@@ -112,12 +112,12 @@ def get_payment_info(payment_method):
     # This will be replaced with actual data from environment variables
     payment_info = {
         'GoPay': {
-            'phone': '081234567890',  # Will be replaced with actual phone
+            'phone': '081574647741',  # Will be replaced with actual phone
             'name': 'MHFADev',
             'instructions': 'Scan QR code dengan aplikasi GoPay Anda atau kirim ke nomor di atas'
         },
         'DANA': {
-            'phone': '081234567890',  # Will be replaced with actual phone
+            'phone': '081574647741',  # Will be replaced with actual phone
             'name': 'MHFADev',
             'instructions': 'Scan QR code dengan aplikasi DANA Anda atau kirim ke nomor di atas'
         },
