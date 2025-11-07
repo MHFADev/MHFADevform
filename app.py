@@ -6,6 +6,7 @@ from database import insert_order, update_uploaded_files, mark_discord_notified
 from email_service import send_order_confirmation_email, send_admin_notification
 from discord_service import send_discord_order_notification
 from init_database import init_database
+from svg_icons import get_icon
 
 st.set_page_config(
     page_title="MHFADev - Jasa Pembuatan Website",
@@ -318,9 +319,9 @@ custom_css = """
 
 st.markdown(custom_css, unsafe_allow_html=True)
 
-st.markdown("""
+st.markdown(f"""
 <div class="main-header">
-    <h1>🚀 MHFADev</h1>
+    <h1>{get_icon('rocket', size=56)} MHFADev</h1>
     <p>Profesional Website Development Services - Wujudkan Website Impian Anda</p>
 </div>
 """, unsafe_allow_html=True)
@@ -332,7 +333,7 @@ if 'step' not in st.session_state:
 if st.session_state.step == 1:
     st.markdown('<div class="form-container">', unsafe_allow_html=True)
     
-    st.markdown('<h2 class="section-title">📋 Informasi Klien</h2>', unsafe_allow_html=True)
+    st.markdown(f'<h2 class="section-title">{get_icon("clipboard")} Informasi Klien</h2>', unsafe_allow_html=True)
     
     col1, col2 = st.columns(2)
     with col1:
@@ -346,7 +347,7 @@ if st.session_state.step == 1:
     st.markdown('</div>', unsafe_allow_html=True)
     
     st.markdown('<div class="form-container">', unsafe_allow_html=True)
-    st.markdown('<h2 class="section-title">🎨 Detail Proyek Website</h2>', unsafe_allow_html=True)
+    st.markdown(f'<h2 class="section-title">{get_icon("palette")} Detail Proyek Website</h2>', unsafe_allow_html=True)
     
     tujuan_website = st.selectbox(
         "Website Untuk Apa? *",
@@ -375,7 +376,7 @@ if st.session_state.step == 1:
     st.markdown('</div>', unsafe_allow_html=True)
     
     st.markdown('<div class="form-container">', unsafe_allow_html=True)
-    st.markdown('<h2 class="section-title">🎭 Tema & Desain</h2>', unsafe_allow_html=True)
+    st.markdown(f'<h2 class="section-title">{get_icon("palette")} Tema & Desain</h2>', unsafe_allow_html=True)
     
     col1, col2 = st.columns(2)
     
@@ -424,7 +425,7 @@ if st.session_state.step == 1:
     st.markdown('</div>', unsafe_allow_html=True)
     
     st.markdown('<div class="form-container">', unsafe_allow_html=True)
-    st.markdown('<h2 class="section-title">✨ Animasi & Interaksi</h2>', unsafe_allow_html=True)
+    st.markdown(f'<h2 class="section-title">{get_icon("sparkles")} Animasi & Interaksi</h2>', unsafe_allow_html=True)
     
     animasi = st.multiselect(
         "Jenis Animasi yang Diinginkan *",
@@ -460,7 +461,7 @@ if st.session_state.step == 1:
     st.markdown('</div>', unsafe_allow_html=True)
     
     st.markdown('<div class="form-container">', unsafe_allow_html=True)
-    st.markdown('<h2 class="section-title">⚡ Fitur & Fungsionalitas</h2>', unsafe_allow_html=True)
+    st.markdown(f'<h2 class="section-title">{get_icon("zap")} Fitur & Fungsionalitas</h2>', unsafe_allow_html=True)
     
     fitur_tambahan = st.multiselect(
         "Fitur yang Dibutuhkan",
@@ -513,7 +514,7 @@ if st.session_state.step == 1:
     st.markdown('</div>', unsafe_allow_html=True)
     
     st.markdown('<div class="form-container">', unsafe_allow_html=True)
-    st.markdown('<h2 class="section-title">📎 Upload File Pendukung (Opsional)</h2>', unsafe_allow_html=True)
+    st.markdown(f'<h2 class="section-title">{get_icon("paperclip")} Upload File Pendukung (Opsional)</h2>', unsafe_allow_html=True)
     st.markdown('<p style="color: #b8b8d1; margin-bottom: 1rem;">Upload referensi desain, logo, atau assets lainnya (Max 5 file, masing-masing max 10MB)</p>', unsafe_allow_html=True)
     
     uploaded_files = st.file_uploader(
@@ -540,7 +541,7 @@ if st.session_state.step == 1:
     st.markdown('</div>', unsafe_allow_html=True)
     
     st.markdown('<div class="form-container">', unsafe_allow_html=True)
-    st.markdown('<h2 class="section-title">💳 Metode Pembayaran</h2>', unsafe_allow_html=True)
+    st.markdown(f'<h2 class="section-title">{get_icon("credit_card")} Metode Pembayaran</h2>', unsafe_allow_html=True)
     
     col1, col2, col3 = st.columns(3)
     
@@ -745,7 +746,7 @@ elif st.session_state.step == 3:
     order_info = st.session_state.get('order_result', {})
     
     st.markdown('<div class="success-message">', unsafe_allow_html=True)
-    st.markdown('<div class="success-icon">✅</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="success-icon">{get_icon("check_circle", color="#00ff88", size=64)}</div>', unsafe_allow_html=True)
     st.markdown('<h1 class="success-title">Pesanan Berhasil Dikirim!</h1>', unsafe_allow_html=True)
     if order_info.get('order_number'):
         st.markdown(f'<p class="success-text" style="font-size: 1.3rem; margin: 1rem 0;">Nomor Pesanan: <strong style="color: #00f2fe;">{order_info["order_number"]}</strong></p>', unsafe_allow_html=True)
@@ -794,9 +795,9 @@ elif st.session_state.step == 3:
         st.rerun()
 
 st.markdown("<br><br>", unsafe_allow_html=True)
-st.markdown("""
+st.markdown(f"""
 <div style="text-align: center; color: #b8b8d1; padding: 2rem 0; border-top: 1px solid rgba(79, 172, 254, 0.2);">
     <p style="margin: 0;">© 2025 MHFADev - Professional Website Development Services</p>
-    <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem;">Crafted with ❤️ for Your Digital Success</p>
+    <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem;">Crafted with {get_icon("heart", color="#ff6b6b", size=16)} for Your Digital Success</p>
 </div>
 """, unsafe_allow_html=True)
