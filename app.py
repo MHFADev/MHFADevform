@@ -2,8 +2,9 @@ import streamlit as st
 from datetime import datetime
 import base64
 import os
-from database import insert_order, update_uploaded_files
+from database import insert_order, update_uploaded_files, mark_discord_notified
 from email_service import send_order_confirmation_email, send_admin_notification
+from discord_service import send_discord_order_notification
 from init_database import init_database
 
 st.set_page_config(
@@ -729,6 +730,9 @@ elif st.session_state.step == 2:
                 send_order_confirmation_email(data, order_number)
                 send_admin_notification(data, order_number)
                 
+                send_discord_order_notification(data, order_number)
+                mark_discord_notified(order_id)
+                
                 st.session_state.order_result = result
                 st.session_state.step = 3
                 st.rerun()
@@ -747,6 +751,7 @@ elif st.session_state.step == 3:
         st.markdown(f'<p class="success-text" style="font-size: 1.3rem; margin: 1rem 0;">Nomor Pesanan: <strong style="color: #00f2fe;">{order_info["order_number"]}</strong></p>', unsafe_allow_html=True)
     st.markdown(f'<p class="success-text">Terima kasih <strong>{data["nama"]}</strong> telah mempercayai MHFADev untuk membuat website Anda!</p>', unsafe_allow_html=True)
     st.markdown('<p class="success-text">Tim kami akan segera menghubungi Anda melalui WhatsApp dalam 1x24 jam untuk diskusi lebih lanjut.</p>', unsafe_allow_html=True)
+    st.markdown('<p class="success-text" style="margin-top: 1.5rem;">Simpan nomor pesanan Anda untuk proses pembayaran di halaman <strong>Payment Page</strong>.</p>', unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
     
     st.markdown("<br>", unsafe_allow_html=True)
