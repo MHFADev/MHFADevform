@@ -30,9 +30,9 @@ Di Streamlit Cloud, buat file `secrets.toml`:
 DISCORD_WEBHOOK_URL = "your_webhook_url"
 
 # Payment Configuration
-GOPAY_PHONE = "081234567890"
+GOPAY_PHONE = "081574647741"
 GOPAY_NAME = "MHFADev"
-DANA_PHONE = "081234567890"
+DANA_PHONE = "081574647741"
 DANA_NAME = "MHFADev"
 
 # Bank Configuration
