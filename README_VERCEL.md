@@ -35,13 +35,8 @@ GOPAY_NAME = "MHFADev"
 DANA_PHONE = "081574647741"
 DANA_NAME = "MHFADev"
 
-# Bank Configuration
-BANK_NAME = "BCA"
-BANK_ACCOUNT = "1234567890"
-BANK_ACCOUNT_NAME = "PT. MHFADev Solutions"
-
 # Database (Neon atau Supabase)
-DATABASE_URL = "postgresql://..."
+DATABASE_URL = "postgresql://postgres:xuLCEKXzzyuSoohIGlUBqLOJHydTSymU@shortline.proxy.rlwy.net:20408/railway"
 ```
 
 ### 2. **Railway** (Recommended - Professional)
