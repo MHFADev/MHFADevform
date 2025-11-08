@@ -65,7 +65,7 @@ custom_css = """
     
     .main-header p {
         font-size: 1.1rem;
-        color: #cccccc;
+        color: #242, 242, 242;
         font-weight: 300;
     }
     
