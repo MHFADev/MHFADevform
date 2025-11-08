@@ -42,32 +42,30 @@ custom_css = """
     }
     
     .stApp {
-        background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+        background: #0a0a0a;
         background-attachment: fixed;
     }
     
     .main-header {
         text-align: center;
-        padding: 2rem 0;
+        padding: 2.5rem 0;
         margin-bottom: 2rem;
+        background: rgba(255, 255, 255, 0.03);
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
         animation: fadeInDown 0.8s ease-in-out;
     }
     
     .main-header h1 {
-        font-size: 3.5rem;
+        font-size: 3rem;
         font-weight: 700;
-        background: linear-gradient(120deg, #00f2fe 0%, #4facfe 50%, #00f2fe 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+        color: #ffffff;
         margin-bottom: 0.5rem;
-        text-shadow: 0 0 30px rgba(79, 172, 254, 0.5);
-        animation: glow 2s ease-in-out infinite alternate;
+        letter-spacing: 1px;
     }
     
     .main-header p {
-        font-size: 1.2rem;
-        color: #b8b8d1;
+        font-size: 1.1rem;
+        color: #cccccc;
         font-weight: 300;
     }
     
@@ -103,23 +101,23 @@ custom_css = """
     }
     
     .form-container {
-        background: rgba(255, 255, 255, 0.05);
-        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 15px;
         padding: 2.5rem;
         backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 4px 20px 0 rgba(255, 255, 255, 0.05);
         margin-bottom: 2rem;
         animation: fadeInUp 0.8s ease-in-out;
     }
     
     .section-title {
-        font-size: 1.5rem;
+        font-size: 1.4rem;
         font-weight: 600;
-        color: #00f2fe;
+        color: #ffffff;
         margin-bottom: 1.5rem;
         padding-bottom: 0.5rem;
-        border-bottom: 2px solid rgba(79, 172, 254, 0.3);
+        border-bottom: 2px solid rgba(255, 255, 255, 0.2);
         display: flex;
         align-items: center;
         gap: 10px;
@@ -128,9 +126,9 @@ custom_css = """
     .stTextInput > div > div > input,
     .stTextArea > div > div > textarea,
     .stSelectbox > div > div > select {
-        background: rgba(255, 255, 255, 0.08) !important;
-        border: 1px solid rgba(79, 172, 254, 0.3) !important;
-        border-radius: 10px !important;
+        background: rgba(255, 255, 255, 0.1) !important;
+        border: 2px solid rgba(255, 255, 255, 0.2) !important;
+        border-radius: 8px !important;
         color: #ffffff !important;
         padding: 12px !important;
         transition: all 0.3s ease !important;
@@ -139,9 +137,9 @@ custom_css = """
     .stTextInput > div > div > input:focus,
     .stTextArea > div > div > textarea:focus,
     .stSelectbox > div > div > select:focus {
-        border-color: #00f2fe !important;
-        box-shadow: 0 0 15px rgba(79, 172, 254, 0.4) !important;
-        transform: scale(1.02);
+        border-color: rgba(255, 255, 255, 0.4) !important;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.1) !important;
+        background: rgba(255, 255, 255, 0.12) !important;
     }
     
     .stTextInput label,
@@ -150,32 +148,33 @@ custom_css = """
     .stMultiSelect label,
     .stCheckbox label,
     .stRadio label {
-        color: #b8b8d1 !important;
+        color: #e0e0e0 !important;
         font-weight: 500 !important;
         font-size: 1rem !important;
     }
     
     .stButton > button {
-        background: linear-gradient(120deg, #4facfe 0%, #00f2fe 100%) !important;
-        color: white !important;
+        background: #ffffff !important;
+        color: #0a0a0a !important;
         border: none !important;
-        border-radius: 12px !important;
+        border-radius: 8px !important;
         padding: 0.75rem 2.5rem !important;
         font-size: 1.1rem !important;
         font-weight: 600 !important;
         transition: all 0.3s ease !important;
-        box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4) !important;
+        box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2) !important;
         width: 100% !important;
     }
     
     .stButton > button:hover {
-        transform: translateY(-3px) !important;
-        box-shadow: 0 8px 25px rgba(79, 172, 254, 0.6) !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3) !important;
+        background: #f5f5f5 !important;
     }
     
     .payment-card {
         background: rgba(255, 255, 255, 0.08);
-        border: 2px solid rgba(79, 172, 254, 0.3);
+        border: 2px solid rgba(255, 255, 255, 0.2);
         border-radius: 15px;
         padding: 1.5rem;
         text-align: center;
@@ -185,16 +184,16 @@ custom_css = """
     }
     
     .payment-card:hover {
-        transform: translateY(-5px);
-        border-color: #00f2fe;
-        box-shadow: 0 5px 20px rgba(79, 172, 254, 0.4);
+        transform: translateY(-3px);
+        border-color: rgba(255, 255, 255, 0.4);
+        box-shadow: 0 5px 20px rgba(255, 255, 255, 0.1);
         background: rgba(255, 255, 255, 0.12);
     }
     
     .payment-card.selected {
-        border-color: #00f2fe;
-        background: rgba(79, 172, 254, 0.15);
-        box-shadow: 0 0 20px rgba(79, 172, 254, 0.5);
+        border-color: rgba(255, 255, 255, 0.5);
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
     }
     
     .payment-icon {
@@ -209,8 +208,8 @@ custom_css = """
     }
     
     .summary-box {
-        background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%);
-        border: 2px solid rgba(79, 172, 254, 0.4);
+        background: rgba(255, 255, 255, 0.08);
+        border: 2px solid rgba(255, 255, 255, 0.15);
         border-radius: 15px;
         padding: 2rem;
         margin: 1.5rem 0;
@@ -220,7 +219,7 @@ custom_css = """
     .summary-title {
         font-size: 1.8rem;
         font-weight: 700;
-        color: #00f2fe;
+        color: #ffffff;
         margin-bottom: 1.5rem;
         text-align: center;
     }
@@ -233,7 +232,7 @@ custom_css = """
     }
     
     .summary-label {
-        color: #b8b8d1;
+        color: #cccccc;
         font-weight: 500;
     }
     
@@ -243,8 +242,8 @@ custom_css = """
     }
     
     .success-message {
-        background: linear-gradient(135deg, rgba(0, 255, 136, 0.15) 0%, rgba(0, 242, 254, 0.15) 100%);
-        border: 2px solid rgba(0, 255, 136, 0.5);
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.3);
         border-radius: 15px;
         padding: 2rem;
         text-align: center;
@@ -259,12 +258,12 @@ custom_css = """
     .success-title {
         font-size: 2rem;
         font-weight: 700;
-        color: #00ff88;
+        color: #ffffff;
         margin-bottom: 1rem;
     }
     
     .success-text {
-        color: #b8b8d1;
+        color: #cccccc;
         font-size: 1.1rem;
     }
     
@@ -352,7 +351,6 @@ if st.session_state.step == 1:
     
     with col2:
         no_hp = st.text_input("Nomor WhatsApp *", placeholder="08xxxxxxxxxx")
-        perusahaan = st.text_input("Nama Perusahaan/Brand (Opsional)", placeholder="Nama perusahaan Anda")
     
     st.markdown('</div>', unsafe_allow_html=True)
     
@@ -360,160 +358,50 @@ if st.session_state.step == 1:
     st.markdown(f'<h2 class="section-title">{get_icon("palette")} Detail Proyek Website</h2>', unsafe_allow_html=True)
     
     tujuan_website = st.selectbox(
-        "Website Untuk Apa? *",
+        "Tujuan Website *",
         ["Pilih tujuan website...", 
-         "Company Profile / Portofolio", 
-         "E-Commerce / Toko Online", 
-         "Landing Page / Promosi",
-         "Blog / Berita",
-         "Aplikasi Web / Dashboard",
-         "Website Pribadi",
-         "Edukatif / E-Learning",
-         "Komunitas / Forum",
-         "Lainnya"],
-        key="tujuan_website_select"
+         "Company Profile", 
+         "E-Commerce", 
+         "Landing Page",
+         "Blog",
+         "Aplikasi Web",
+         "Website Pribadi"]
     )
-    
-    tujuan_custom = ""
-    if tujuan_website == "Lainnya":
-        tujuan_custom = st.text_input("Sebutkan tujuan website Anda", placeholder="Deskripsikan tujuan website...")
-    
-    if tujuan_website != "Pilih tujuan website..." and tujuan_website != "Lainnya":
-        st.info(f"💡 Pilihan form di bawah telah disesuaikan untuk {tujuan_website}")
     
     deskripsi_proyek = st.text_area(
         "Deskripsi Proyek *",
-        placeholder="Jelaskan secara detail tentang website yang Anda inginkan, fitur-fitur yang dibutuhkan, dan target audience...",
+        placeholder="Jelaskan secara detail tentang website yang Anda inginkan...",
         height=120
     )
     
     st.markdown('</div>', unsafe_allow_html=True)
     
     st.markdown('<div class="form-container">', unsafe_allow_html=True)
-    st.markdown(f'<h2 class="section-title">{get_icon("palette")} Tema & Desain</h2>', unsafe_allow_html=True)
+    st.markdown(f'<h2 class="section-title">{get_icon("palette")} Tema Warna</h2>', unsafe_allow_html=True)
     
-    col1, col2 = st.columns(2)
-    
-    color_options = get_color_theme_options(tujuan_website) if tujuan_website != "Pilih tujuan website..." and tujuan_website != "Lainnya" else [
-        "Pilih tema warna...",
-        "Dark Theme (Gelap & Modern)",
-        "Light Theme (Terang & Minimalis)",
-        "Colorful (Penuh Warna & Energik)",
-        "Gradient (Gradasi Warna)",
-        "Monochrome (Hitam Putih)",
-        "Custom (Sesuai Brand Colors)"
-    ]
-    
-    design_options = get_design_options(tujuan_website) if tujuan_website != "Pilih tujuan website..." and tujuan_website != "Lainnya" else [
-        "Pilih gaya desain...",
-        "Modern & Minimalis",
-        "Professional & Corporate",
-        "Creative & Artistic",
-        "Futuristic & Tech",
-        "Elegant & Luxury",
-        "Playful & Fun",
-        "Classic & Vintage"
-    ]
-    
-    layout_options = get_layout_options(tujuan_website) if tujuan_website != "Pilih tujuan website..." and tujuan_website != "Lainnya" else [
-        "Pilih layout...",
-        "Single Page (One Page)",
-        "Multi Page (Beberapa Halaman)",
-        "Parallax Scrolling",
-        "Grid Layout",
-        "Card Based",
-        "Full Screen Sections",
-        "Custom Layout"
-    ]
-    
-    with col1:
-        tema_warna = st.selectbox(
-            "Tema Warna Utama *",
-            color_options
-        )
-        
-        gaya_desain = st.selectbox(
-            "Gaya Desain *",
-            design_options
-        )
-    
-    with col2:
-        layout_preference = st.selectbox(
-            "Layout Preference *",
-            layout_options
-        )
-        
-        referensi_website = st.text_input(
-            "Referensi Website (Opsional)",
-            placeholder="https://example.com"
-        )
-    
-    st.markdown('</div>', unsafe_allow_html=True)
-    
-    st.markdown('<div class="form-container">', unsafe_allow_html=True)
-    st.markdown(f'<h2 class="section-title">{get_icon("sparkles")} Animasi & Interaksi</h2>', unsafe_allow_html=True)
-    
-    animation_options = get_animation_options(tujuan_website) if tujuan_website != "Pilih tujuan website..." and tujuan_website != "Lainnya" else [
-        "Smooth Scrolling",
-        "Fade In/Out Effects",
-        "Slide Animations",
-        "Parallax Effects",
-        "Hover Effects",
-        "Loading Animations",
-        "Transition Effects",
-        "3D Animations",
-        "Micro Interactions",
-        "Tidak Perlu Animasi"
-    ]
-    
-    animasi = st.multiselect(
-        "Jenis Animasi yang Diinginkan *",
-        animation_options
+    tema_warna = st.selectbox(
+        "Tema Warna *",
+        ["Pilih tema warna...",
+         "Dark Theme",
+         "Light Theme",
+         "Colorful",
+         "Custom"]
     )
     
-    col1, col2 = st.columns(2)
-    with col1:
-        kecepatan_animasi = st.select_slider(
-            "Kecepatan Animasi",
-            options=["Lambat", "Sedang", "Cepat"],
-            value="Sedang"
-        )
-    
-    with col2:
-        responsiveness = st.radio(
-            "Responsiveness *",
-            ["Mobile First (Fokus Mobile)", 
-             "Desktop & Mobile Balance",
-             "Desktop First (Fokus Desktop)"],
-            index=1
-        )
-    
     st.markdown('</div>', unsafe_allow_html=True)
     
     st.markdown('<div class="form-container">', unsafe_allow_html=True)
-    st.markdown(f'<h2 class="section-title">{get_icon("zap")} Fitur & Fungsionalitas</h2>', unsafe_allow_html=True)
-    
-    feature_options = get_feature_options(tujuan_website) if tujuan_website != "Pilih tujuan website..." and tujuan_website != "Lainnya" else [
-        "Contact Form",
-        "Live Chat",
-        "Google Maps Integration",
-        "Social Media Integration",
-        "Newsletter/Email Subscription",
-        "Search Functionality",
-        "User Login/Register",
-        "Admin Dashboard",
-        "Payment Gateway",
-        "Multi Language",
-        "SEO Optimization",
-        "Analytics Integration",
-        "Blog/CMS System",
-        "Booking System",
-        "Gallery/Portfolio Section"
-    ]
+    st.markdown(f'<h2 class="section-title">{get_icon("zap")} Fitur & Timeline</h2>', unsafe_allow_html=True)
     
     fitur_tambahan = st.multiselect(
         "Fitur yang Dibutuhkan",
-        feature_options
+        ["Contact Form",
+         "Google Maps",
+         "Social Media",
+         "Login/Register",
+         "Payment Gateway",
+         "SEO",
+         "Blog/CMS"]
     )
     
     col1, col2 = st.columns(2)
@@ -521,10 +409,9 @@ if st.session_state.step == 1:
         deadline = st.selectbox(
             "Timeline/Deadline *",
             ["Pilih timeline...",
-             "1-2 Minggu (Express)",
-             "2-4 Minggu (Normal)",
-             "1-2 Bulan (Standard)",
-             "2-3 Bulan (Complex)",
+             "1-2 Minggu",
+             "2-4 Minggu",
+             "1-2 Bulan",
              "Fleksibel"]
         )
     
@@ -538,12 +425,6 @@ if st.session_state.step == 1:
              "Rp 5.000.000 - Rp 10.000.000",
              "> Rp 10.000.000"]
         )
-    
-    catatan_tambahan = st.text_area(
-        "Catatan/Permintaan Khusus",
-        placeholder="Ada hal lain yang ingin Anda sampaikan?",
-        height=80
-    )
     
     st.markdown('</div>', unsafe_allow_html=True)
     
@@ -577,28 +458,18 @@ if st.session_state.step == 1:
     st.markdown('<div class="form-container">', unsafe_allow_html=True)
     st.markdown(f'<h2 class="section-title">{get_icon("credit_card")} Metode Pembayaran</h2>', unsafe_allow_html=True)
     
-    col1, col2, col3 = st.columns(3)
-    
     payment_method = st.radio(
         "Pilih Metode Pembayaran *",
-        ["Cash/Transfer Bank", "DANA", "GoPay"],
+        ["Cash/Transfer", "DANA", "GoPay"],
         horizontal=True
     )
     
-    if payment_method == "Cash/Transfer Bank":
-        st.info("💰 **Cash/Transfer Bank** - Pembayaran via transfer bank atau tunai saat bertemu")
+    if payment_method == "Cash/Transfer":
+        st.info("💰 **Cash/Transfer** - Pembayaran via transfer bank atau tunai")
     elif payment_method == "DANA":
-        st.info("📱 **DANA** - Pembayaran via aplikasi DANA dengan QR Code atau nomor")
+        st.info("📱 **DANA** - Pembayaran via aplikasi DANA")
     elif payment_method == "GoPay":
-        st.info("💚 **GoPay** - Pembayaran via aplikasi GoPay dengan QR Code atau nomor")
-    
-    sistem_pembayaran = st.radio(
-        "Sistem Pembayaran",
-        ["DP 50% + Pelunasan saat selesai", 
-         "Full Payment di awal",
-         "Cicilan (Nego)"],
-        index=0
-    )
+        st.info("💚 **GoPay** - Pembayaran via aplikasi GoPay")
     
     st.markdown('</div>', unsafe_allow_html=True)
     
@@ -613,12 +484,6 @@ if st.session_state.step == 1:
             st.error("❌ Mohon isi deskripsi proyek")
         elif tema_warna == "Pilih tema warna...":
             st.error("❌ Mohon pilih tema warna")
-        elif gaya_desain == "Pilih gaya desain...":
-            st.error("❌ Mohon pilih gaya desain")
-        elif layout_preference == "Pilih layout...":
-            st.error("❌ Mohon pilih layout preference")
-        elif not animasi:
-            st.error("❌ Mohon pilih minimal 1 jenis animasi")
         elif deadline == "Pilih timeline...":
             st.error("❌ Mohon pilih timeline/deadline")
         elif budget_range == "Pilih budget range...":
@@ -638,22 +503,13 @@ if st.session_state.step == 1:
                     "nama": nama,
                     "email": email,
                     "no_hp": no_hp,
-                    "perusahaan": perusahaan,
-                    "tujuan_website": tujuan_website if tujuan_website != "Lainnya" else tujuan_custom,
+                    "tujuan_website": tujuan_website,
                     "deskripsi_proyek": deskripsi_proyek,
                     "tema_warna": tema_warna,
-                    "gaya_desain": gaya_desain,
-                    "layout_preference": layout_preference,
-                    "referensi_website": referensi_website,
-                    "animasi": ", ".join(animasi),
-                    "kecepatan_animasi": kecepatan_animasi,
-                    "responsiveness": responsiveness,
                     "fitur_tambahan": ", ".join(fitur_tambahan) if fitur_tambahan else "Tidak ada",
                     "deadline": deadline,
                     "budget_range": budget_range,
-                    "catatan_tambahan": catatan_tambahan,
                     "payment_method": payment_method,
-                    "sistem_pembayaran": sistem_pembayaran,
                     "tanggal_order": datetime.now().strftime("%d %B %Y, %H:%M WIB")
                 }
                 st.session_state.uploaded_files = uploaded_files[:5] if uploaded_files else []
@@ -674,8 +530,6 @@ elif st.session_state.step == 2:
         st.markdown(f'<div class="summary-item"><span class="summary-label">Email:</span><span class="summary-value">{data["email"]}</span></div>', unsafe_allow_html=True)
     with col2:
         st.markdown(f'<div class="summary-item"><span class="summary-label">No WhatsApp:</span><span class="summary-value">{data["no_hp"]}</span></div>', unsafe_allow_html=True)
-        if data["perusahaan"]:
-            st.markdown(f'<div class="summary-item"><span class="summary-label">Perusahaan:</span><span class="summary-value">{data["perusahaan"]}</span></div>', unsafe_allow_html=True)
     
     st.markdown("---")
     st.markdown("### 🎯 Detail Proyek")
@@ -683,44 +537,21 @@ elif st.session_state.step == 2:
     st.markdown(f'<div class="summary-item"><span class="summary-label">Deskripsi:</span><span class="summary-value">{data["deskripsi_proyek"]}</span></div>', unsafe_allow_html=True)
     
     st.markdown("---")
-    st.markdown("### 🎨 Tema & Desain")
-    col1, col2 = st.columns(2)
-    with col1:
-        st.markdown(f'<div class="summary-item"><span class="summary-label">Tema Warna:</span><span class="summary-value">{data["tema_warna"]}</span></div>', unsafe_allow_html=True)
-        st.markdown(f'<div class="summary-item"><span class="summary-label">Gaya Desain:</span><span class="summary-value">{data["gaya_desain"]}</span></div>', unsafe_allow_html=True)
-    with col2:
-        st.markdown(f'<div class="summary-item"><span class="summary-label">Layout:</span><span class="summary-value">{data["layout_preference"]}</span></div>', unsafe_allow_html=True)
-        if data["referensi_website"]:
-            st.markdown(f'<div class="summary-item"><span class="summary-label">Referensi:</span><span class="summary-value">{data["referensi_website"]}</span></div>', unsafe_allow_html=True)
-    
-    st.markdown("---")
-    st.markdown("### ✨ Animasi & Interaksi")
-    st.markdown(f'<div class="summary-item"><span class="summary-label">Animasi:</span><span class="summary-value">{data["animasi"]}</span></div>', unsafe_allow_html=True)
-    col1, col2 = st.columns(2)
-    with col1:
-        st.markdown(f'<div class="summary-item"><span class="summary-label">Kecepatan:</span><span class="summary-value">{data["kecepatan_animasi"]}</span></div>', unsafe_allow_html=True)
-    with col2:
-        st.markdown(f'<div class="summary-item"><span class="summary-label">Responsiveness:</span><span class="summary-value">{data["responsiveness"]}</span></div>', unsafe_allow_html=True)
+    st.markdown("### 🎨 Tema Warna")
+    st.markdown(f'<div class="summary-item"><span class="summary-label">Tema Warna:</span><span class="summary-value">{data["tema_warna"]}</span></div>', unsafe_allow_html=True)
     
     st.markdown("---")
     st.markdown("### ⚡ Fitur & Timeline")
-    st.markdown(f'<div class="summary-item"><span class="summary-label">Fitur Tambahan:</span><span class="summary-value">{data["fitur_tambahan"]}</span></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="summary-item"><span class="summary-label">Fitur yang Dibutuhkan:</span><span class="summary-value">{data["fitur_tambahan"]}</span></div>', unsafe_allow_html=True)
     col1, col2 = st.columns(2)
     with col1:
         st.markdown(f'<div class="summary-item"><span class="summary-label">Timeline:</span><span class="summary-value">{data["deadline"]}</span></div>', unsafe_allow_html=True)
     with col2:
         st.markdown(f'<div class="summary-item"><span class="summary-label">Budget Range:</span><span class="summary-value">{data["budget_range"]}</span></div>', unsafe_allow_html=True)
     
-    if data["catatan_tambahan"]:
-        st.markdown(f'<div class="summary-item"><span class="summary-label">Catatan:</span><span class="summary-value">{data["catatan_tambahan"]}</span></div>', unsafe_allow_html=True)
-    
     st.markdown("---")
-    st.markdown("### 💳 Pembayaran")
-    col1, col2 = st.columns(2)
-    with col1:
-        st.markdown(f'<div class="summary-item"><span class="summary-label">Metode:</span><span class="summary-value">{data["payment_method"]}</span></div>', unsafe_allow_html=True)
-    with col2:
-        st.markdown(f'<div class="summary-item"><span class="summary-label">Sistem:</span><span class="summary-value">{data["sistem_pembayaran"]}</span></div>', unsafe_allow_html=True)
+    st.markdown("### 💳 Metode Pembayaran")
+    st.markdown(f'<div class="summary-item"><span class="summary-label">Metode:</span><span class="summary-value">{data["payment_method"]}</span></div>', unsafe_allow_html=True)
     
     st.markdown(f'<div class="summary-item"><span class="summary-label">Tanggal Order:</span><span class="summary-value">{data["tanggal_order"]}</span></div>', unsafe_allow_html=True)
     

@@ -29,13 +29,12 @@ def insert_order(order_data):
     
     query = """
         INSERT INTO orders (
-            order_number, nama, email, no_hp, perusahaan,
-            tujuan_website, deskripsi_proyek, tema_warna, gaya_desain,
-            layout_preference, referensi_website, animasi, kecepatan_animasi,
-            responsiveness, fitur_tambahan, deadline, budget_range,
-            catatan_tambahan, payment_method, sistem_pembayaran, status
+            order_number, nama, email, no_hp,
+            tujuan_website, deskripsi_proyek, tema_warna,
+            fitur_tambahan, deadline, budget_range,
+            payment_method, status
         ) VALUES (
-            %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s
+            %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s
         ) RETURNING id, order_number
     """
     
@@ -44,22 +43,13 @@ def insert_order(order_data):
         order_data['nama'],
         order_data['email'],
         order_data['no_hp'],
-        order_data.get('perusahaan', ''),
         order_data['tujuan_website'],
         order_data['deskripsi_proyek'],
         order_data['tema_warna'],
-        order_data['gaya_desain'],
-        order_data['layout_preference'],
-        order_data.get('referensi_website', ''),
-        order_data['animasi'],
-        order_data['kecepatan_animasi'],
-        order_data['responsiveness'],
         order_data['fitur_tambahan'],
         order_data['deadline'],
         order_data['budget_range'],
-        order_data.get('catatan_tambahan', ''),
         order_data['payment_method'],
-        order_data['sistem_pembayaran'],
         'Pending'
     )
     
@@ -80,11 +70,10 @@ def get_all_orders():
     cursor = conn.cursor()
     
     query = """
-        SELECT id, order_number, nama, email, no_hp, perusahaan,
-               tujuan_website, deskripsi_proyek, tema_warna, gaya_desain,
-               layout_preference, referensi_website, animasi, kecepatan_animasi,
-               responsiveness, fitur_tambahan, deadline, budget_range,
-               catatan_tambahan, payment_method, sistem_pembayaran, status,
+        SELECT id, order_number, nama, email, no_hp,
+               tujuan_website, deskripsi_proyek, tema_warna,
+               fitur_tambahan, deadline, budget_range,
+               payment_method, status,
                uploaded_files, payment_proof, payment_phone, payment_amount,
                discord_notified, created_at, updated_at
         FROM orders
@@ -104,30 +93,21 @@ def get_all_orders():
             'nama': row[2],
             'email': row[3],
             'no_hp': row[4],
-            'perusahaan': row[5],
-            'tujuan_website': row[6],
-            'deskripsi_proyek': row[7],
-            'tema_warna': row[8],
-            'gaya_desain': row[9],
-            'layout_preference': row[10],
-            'referensi_website': row[11],
-            'animasi': row[12],
-            'kecepatan_animasi': row[13],
-            'responsiveness': row[14],
-            'fitur_tambahan': row[15],
-            'deadline': row[16],
-            'budget_range': row[17],
-            'catatan_tambahan': row[18],
-            'payment_method': row[19],
-            'sistem_pembayaran': row[20],
-            'status': row[21],
-            'uploaded_files': row[22],
-            'payment_proof': row[23],
-            'payment_phone': row[24],
-            'payment_amount': row[25],
-            'discord_notified': row[26],
-            'created_at': row[27],
-            'updated_at': row[28]
+            'tujuan_website': row[5],
+            'deskripsi_proyek': row[6],
+            'tema_warna': row[7],
+            'fitur_tambahan': row[8],
+            'deadline': row[9],
+            'budget_range': row[10],
+            'payment_method': row[11],
+            'status': row[12],
+            'uploaded_files': row[13],
+            'payment_proof': row[14],
+            'payment_phone': row[15],
+            'payment_amount': row[16],
+            'discord_notified': row[17],
+            'created_at': row[18],
+            'updated_at': row[19]
         })
     
     return orders
@@ -154,11 +134,10 @@ def get_order_by_id(order_id):
     cursor = conn.cursor()
     
     query = """
-        SELECT id, order_number, nama, email, no_hp, perusahaan,
-               tujuan_website, deskripsi_proyek, tema_warna, gaya_desain,
-               layout_preference, referensi_website, animasi, kecepatan_animasi,
-               responsiveness, fitur_tambahan, deadline, budget_range,
-               catatan_tambahan, payment_method, sistem_pembayaran, status,
+        SELECT id, order_number, nama, email, no_hp,
+               tujuan_website, deskripsi_proyek, tema_warna,
+               fitur_tambahan, deadline, budget_range,
+               payment_method, status,
                uploaded_files, payment_proof, payment_phone, payment_amount,
                discord_notified, created_at, updated_at
         FROM orders
@@ -177,30 +156,21 @@ def get_order_by_id(order_id):
             'nama': row[2],
             'email': row[3],
             'no_hp': row[4],
-            'perusahaan': row[5],
-            'tujuan_website': row[6],
-            'deskripsi_proyek': row[7],
-            'tema_warna': row[8],
-            'gaya_desain': row[9],
-            'layout_preference': row[10],
-            'referensi_website': row[11],
-            'animasi': row[12],
-            'kecepatan_animasi': row[13],
-            'responsiveness': row[14],
-            'fitur_tambahan': row[15],
-            'deadline': row[16],
-            'budget_range': row[17],
-            'catatan_tambahan': row[18],
-            'payment_method': row[19],
-            'sistem_pembayaran': row[20],
-            'status': row[21],
-            'uploaded_files': row[22],
-            'payment_proof': row[23],
-            'payment_phone': row[24],
-            'payment_amount': row[25],
-            'discord_notified': row[26],
-            'created_at': row[27],
-            'updated_at': row[28]
+            'tujuan_website': row[5],
+            'deskripsi_proyek': row[6],
+            'tema_warna': row[7],
+            'fitur_tambahan': row[8],
+            'deadline': row[9],
+            'budget_range': row[10],
+            'payment_method': row[11],
+            'status': row[12],
+            'uploaded_files': row[13],
+            'payment_proof': row[14],
+            'payment_phone': row[15],
+            'payment_amount': row[16],
+            'discord_notified': row[17],
+            'created_at': row[18],
+            'updated_at': row[19]
         }
     return None
 
@@ -210,11 +180,10 @@ def get_order_by_number(order_number):
     cursor = conn.cursor()
     
     query = """
-        SELECT id, order_number, nama, email, no_hp, perusahaan,
-               tujuan_website, deskripsi_proyek, tema_warna, gaya_desain,
-               layout_preference, referensi_website, animasi, kecepatan_animasi,
-               responsiveness, fitur_tambahan, deadline, budget_range,
-               catatan_tambahan, payment_method, sistem_pembayaran, status,
+        SELECT id, order_number, nama, email, no_hp,
+               tujuan_website, deskripsi_proyek, tema_warna,
+               fitur_tambahan, deadline, budget_range,
+               payment_method, status,
                uploaded_files, payment_proof, payment_phone, payment_amount,
                discord_notified, created_at, updated_at
         FROM orders
@@ -233,30 +202,21 @@ def get_order_by_number(order_number):
             'nama': row[2],
             'email': row[3],
             'no_hp': row[4],
-            'perusahaan': row[5],
-            'tujuan_website': row[6],
-            'deskripsi_proyek': row[7],
-            'tema_warna': row[8],
-            'gaya_desain': row[9],
-            'layout_preference': row[10],
-            'referensi_website': row[11],
-            'animasi': row[12],
-            'kecepatan_animasi': row[13],
-            'responsiveness': row[14],
-            'fitur_tambahan': row[15],
-            'deadline': row[16],
-            'budget_range': row[17],
-            'catatan_tambahan': row[18],
-            'payment_method': row[19],
-            'sistem_pembayaran': row[20],
-            'status': row[21],
-            'uploaded_files': row[22],
-            'payment_proof': row[23],
-            'payment_phone': row[24],
-            'payment_amount': row[25],
-            'discord_notified': row[26],
-            'created_at': row[27],
-            'updated_at': row[28]
+            'tujuan_website': row[5],
+            'deskripsi_proyek': row[6],
+            'tema_warna': row[7],
+            'fitur_tambahan': row[8],
+            'deadline': row[9],
+            'budget_range': row[10],
+            'payment_method': row[11],
+            'status': row[12],
+            'uploaded_files': row[13],
+            'payment_proof': row[14],
+            'payment_phone': row[15],
+            'payment_amount': row[16],
+            'discord_notified': row[17],
+            'created_at': row[18],
+            'updated_at': row[19]
         }
     return None
 
