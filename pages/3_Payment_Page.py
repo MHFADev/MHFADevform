@@ -294,21 +294,58 @@ custom_css = """
     
     @media (max-width: 768px) {
         .payment-header h1 {
-            font-size: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .payment-header p {
+            font-size: 0.9rem;
         }
         
         .payment-container {
-            padding: 1.5rem;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
         }
         
         .pay-button {
             width: 100%;
-            font-size: 1.1rem;
-            padding: 1rem 2rem;
+            font-size: 1rem;
+            padding: 1rem 1.5rem;
+            min-width: auto;
+        }
+        
+        .qr-container {
+            padding: 1.5rem;
         }
         
         .qr-container img {
-            max-width: 250px;
+            max-width: 200px;
+        }
+        
+        .qr-container h3 {
+            font-size: 1.1rem;
+        }
+        
+        .payment-info-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.3rem;
+        }
+        
+        .payment-info-value {
+            text-align: left;
+        }
+        
+        .success-content {
+            padding: 2rem 1.5rem;
+            margin: 0 1rem;
+        }
+        
+        .success-title {
+            font-size: 1.5rem;
+        }
+        
+        .success-message {
+            font-size: 0.95rem;
         }
     }
 </style>
@@ -318,8 +355,19 @@ st.markdown(custom_css, unsafe_allow_html=True)
 
 st.markdown(f'<div class="payment-header"><h1>{svg_icons["credit_card"]} Payment Gateway</h1><p>Selesaikan Pembayaran Anda</p></div>', unsafe_allow_html=True)
 
+query_params = st.query_params
+order_number_param = query_params.get('order_number', None)
+
 if 'payment_step' not in st.session_state:
     st.session_state.payment_step = 'order_lookup'
+
+if order_number_param and 'auto_loaded' not in st.session_state:
+    order = get_order_by_number(order_number_param)
+    if order:
+        st.session_state.current_order = order
+        st.session_state.payment_step = 'payment_detail'
+        st.session_state.auto_loaded = True
+        st.rerun()
 
 if st.session_state.payment_step == 'order_lookup':
     st.markdown('<div class="payment-container">', unsafe_allow_html=True)
@@ -553,6 +601,8 @@ elif st.session_state.payment_step == 'payment_detail':
         st.session_state.payment_step = 'order_lookup'
         if 'qr_data' in st.session_state:
             del st.session_state.qr_data
+        if 'auto_loaded' in st.session_state:
+            del st.session_state.auto_loaded
         st.rerun()
 
 elif st.session_state.payment_step == 'success':
@@ -578,4 +628,6 @@ elif st.session_state.payment_step == 'success':
             del st.session_state.current_order
         if 'qr_data' in st.session_state:
             del st.session_state.qr_data
+        if 'auto_loaded' in st.session_state:
+            del st.session_state.auto_loaded
         st.rerun()
