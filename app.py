@@ -27,8 +27,11 @@ if 'db_initialized' not in st.session_state:
         init_database()
         st.session_state.db_initialized = True
     except Exception as e:
-        st.error(f"⚠️ Database initialization warning: {str(e)}")
+        st.error(f"⚠️ **Database tidak terhubung!** Pastikan DATABASE_URL sudah dikonfigurasi di Streamlit Secrets.")
+        st.error(f"Detail error: {str(e)}")
+        st.info("💡 **Cara setup database di Streamlit Cloud:**\n1. Buka Settings > Secrets\n2. Tambahkan: `DATABASE_URL = 'your_postgres_url'`\n3. Restart aplikasi")
         st.session_state.db_initialized = False
+        st.stop()
 
 custom_css = """
 <style>
